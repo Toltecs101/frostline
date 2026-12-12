@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frostline • EVA-07 bodycam</title>
+<style>
+@font-face{font-family:bar;src:url(head.woff2)}
+@font-face{font-family:mono;src:url(type.woff2)}
+*{box-sizing:border-box}
+body{background:#05090e;color:#ebf0f3;margin:0;display:grid;place-items:center;min-height:100dvh;font:20px bar,system-ui;letter-spacing:1px}
+main{width:min(1280px,100vw)}
+video{display:block;width:100%;max-height:79dvh;background:black}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:16px max(16px,2vw);gap:12px}
+header span{font:12px mono,monospace;color:#a3b2bc}
+header b{font:22px bar;letter-spacing:2px}
+header a{margin-left:auto}
+footer{font:14px/1.5 system-ui;color:#a5b5bf;letter-spacing:0}
+a{color:#ff796b;text-decoration:none;white-space:nowrap}
+a:hover{text-decoration:underline}
+footer a{font-family:mono,monospace;font-size:12px;color:#cddfe9}
+@media(max-width:620px){footer{display:block}footer a{display:block;margin-top:10px}header span{font-size:10px}}
+@media(max-height:540px){header,footer{padding:6px 12px}footer{font-size:11px}video{max-height:calc(100dvh - 87px)}}
+header a {margin:0}
+nav{font:13px mono,monospace;display:flex;gap:24px}
+nav a{display:flex;align-items:center;min-height:44px;color:#9eafb9;letter-spacing:1px;position:relative}
+nav a[aria-current]{color:white}
+nav a[aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#ff4d3e}
+header{padding-top:8px;padding-bottom:8px}
+footer{gap:26px;font-size:13px;max-width:100%}
+footer a{min-width:max-content}
+a:focus-visible{outline:2px solid #fff}
+video{background:#05090e;aspect-ratio:16/9;object-fit:contain}
+@media(max-width:620px){header b{font-size:17px}header{font-size:16px;gap:10px}nav{gap:12px}nav a{font-size:11px;letter-spacing:.3px}footer a{padding:1em 0}}
+@media(max-height:540px){nav a{min-height:28px}video{max-height:calc(100dvh - 108px)}footer{padding-top:6px;font-size:11px}}
+@media(max-width:420px){header b{font-size:14px;letter-spacing:1px}nav{gap:8px}nav a{font-size:10px;letter-spacing:0}header{gap:5px;padding:8px 11px}}
+</style>
+<main>
+<header><b>FROSTLINE</b><nav><a href="./trailer.html">TRAILER</a><a href="./arsenal.html">ARMORY</a><a href="./motion.html" aria-current="page">BODYCAM</a></nav><a href="./">PLAY</a></header>
+<video controls autoplay loop muted playsinline src="frostline.mp4" aria-label="The first 23 seconds of a run. An infected crew member pulls itself through a pressure hatch."></video>
+<footer>Turn on sound to hear the hatch release. This continuous shot was rendered offline in the game engine using scripted controls.<a href="frostline.mp4" download="Frostline-EVA07.mp4">DOWNLOAD MP4 ↓</a></footer>
+</main>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "frostline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "First-person survival horror on Europa",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.cjs && node rigs.mjs",
+    "test:perks": "node -e \"process.env.ALL_BUILDS='1';require('./test.cjs')\""
+  }
+}

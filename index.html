@@ -1,0 +1,97 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="A distress call from a dead crew. Recover three cores, choose your perks and get off Europa in this first-person survival horror game."><meta name="theme-color" content="#040c14"><title>Frostline — The Signal</title>
+<style>
+@font-face{font-family:bar;src:url(head.woff2)}@font-face{font-family:mono;src:url(type.woff2)}
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#040c14;color:#f4f8fa;font:14px mono;overflow:hidden;--hot:#ff712f;--ice:#7deaff}canvas,#menu,#hud,dialog::backdrop{position:fixed;inset:0;width:100%;height:100%}#menu{background:linear-gradient(90deg,#020b14b0,transparent 67%),linear-gradient(0deg,#020812be,transparent 25%),url(cover.webp) 58% center/cover}
+header,footer{display:flex;align-items:center;position:absolute;left:5%;right:5%;gap:12px;letter-spacing:2px}header{top:5%}footer{bottom:5%;font-size:12px;color:#d3dde6}header strong{font:21px bar;letter-spacing:3px}aside{margin-left:auto;display:flex;gap:10px;align-items:center}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}header>svg{width:46px;height:42px;stroke:none;fill:var(--hot)}
+button{color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#08152088;border:1px solid #bdddfa61;height:46px;min-width:46px;font:16px mono;letter-spacing:1px;text-transform:uppercase;gap:14px}button:hover,button:focus-visible{border-color:white;background:#39536b}button:active{transform:scale(.97)}
+main{position:absolute;left:7%;top:50%;transform:translateY(-47%);width:86%}.eyebrow{display:flex;gap:15px;align-items:center;letter-spacing:4px;color:#ff8949;font-size:14px}.eyebrow:before{content:'';width:40px;height:2px;background:var(--hot)}
+h1,h2{font:clamp(66px,min(12vw,21vh),230px)/.95 bar;transform:skew(-7deg);letter-spacing:-.025em;margin:.01em 0 .18em -.018em}h1{background:linear-gradient(175deg,#fff 25%,#c3d4df 62%);background-clip:text;color:transparent;width:fit-content}
+p{font:18px/1.55 Arial;color:#d6e0ea;max-width:min(430px,44vw);margin:0 0 4vh;text-shadow:0 1px 6px #001}main button,dialog button{font:21px bar;letter-spacing:2px;display:flex;width:270px;height:56px;margin:10px 0}button.primary{background:var(--hot);border:0;color:#100f0e;clip-path:polygon(0 0,100% 0,100% 76%,95% 100%,0 100%)}button.primary:hover{background:#ff9656}button:disabled{opacity:.6}footer:before{content:'';width:33px;height:13px;background:repeating-linear-gradient(110deg,var(--hot) 0 4px,transparent 4px 7px)}footer b{color:white}dialog{width:min(460px,95vw);max-height:96dvh;overflow:auto;touch-action:pan-y;background:#081623f7;border:1px solid #445864;border-top:3px solid var(--hot);color:white;padding:28px}dialog *{touch-action:pan-y}dialog::backdrop{background:#01050bbf}h2{font-size:44px;margin-bottom:22px}dialog p{max-width:none;font-size:16px;margin:14px 0}dialog button{width:100%;height:46px;font-size:18px}label{display:flex;justify-content:space-between;margin:24px 0}input{accent-color:var(--hot)}#hud{pointer-events:none;text-shadow:0 2px 4px black}#hud button{pointer-events:auto;background:#09142270}#pause{position:absolute;top:3%;right:3%}#touch{display:none}#touch button,#stick{position:absolute;border-radius:50%;width:60px;height:60px;font-size:13px}#stick{left:6%;bottom:14%;width:110px;height:110px;border:1px solid #fff6;background:#02132644;display:grid;place-items:center}#nub{border-radius:50%;background:#fff5;width:44px;height:44px}#touch #fire{right:5%;bottom:16%;width:86px;height:86px;border:2px solid #ff965f;background:#d54b1855}#swap{right:calc(5% + 94px);bottom:16%}#blast{right:5%;bottom:calc(16% + 98px)}@media(pointer:coarse){#touch{display:block}}
+@media(max-aspect-ratio:1/1){#menu{background:linear-gradient(0deg,#020915 5%,#03101ed9 35%,transparent 74%),url(cover.webp) 77% top/auto 76% no-repeat}main{top:auto;bottom:12%;transform:none}h1{font-size:18vw}p{max-width:95%;font-size:16px;margin-bottom:20px}main button{width:100%;height:50px}.eyebrow{font-size:12px;letter-spacing:2px}footer aside{display:none}header strong{font-size:16px}header{gap:6px}}
+@media(max-height:550px){header{top:3%}footer{display:none}main{top:56%}main button{display:inline-flex;width:190px;height:43px;margin:4px 0;font-size:17px}p{font-size:15px;max-width:55%;margin-bottom:8px}h1{font-size:19vh}.eyebrow{font-size:12px}header>svg{width:34px}header strong{font-size:16px}dialog{padding:16px}}
+#inspect{right:calc(5% + 82px);bottom:calc(16% + 84px)}
+#surface{pointer-events:none}#overlay{background:transparent}
+@media(max-height:475px){#touch #inspect,#touch #swap,#touch #blast{width:48px;height:48px;min-width:0;font-size:12px}#touch #fire{width:75px;height:75px}#stick{width:96px;height:96px}#blast{bottom:calc(16% + 86px)}}
+#bench{position:fixed;inset:0;background:linear-gradient(#010814bd,transparent 23%,transparent 78%,#010814de);--tone:#7deaff}
+#bench nav,#actions{position:absolute;display:flex;left:5%;gap:8px}#bench nav{top:5%}#actions{bottom:5%}
+#bench button{padding:0 20px;font:18px bar;letter-spacing:1.5px}
+#bench nav button[aria-pressed=true]{border-color:var(--tone);color:var(--tone);background:#071621e0;box-shadow:inset 0 -2px var(--tone)}
+#info{position:absolute;left:5%;top:18%}#model{font-size:min(7vw,10vh);text-transform:uppercase}#code{color:var(--tone);letter-spacing:2px}#code:before{background:var(--tone)}
+@media(max-width:620px){#bench nav,#actions{right:5%}#bench button{flex:1;padding:0 4px;font-size:16px;letter-spacing:.5px}#model{font-size:14vw}#info{top:17%}}
+@media(max-height:550px){#bench button{font-size:16px;height:36px}#info{top:19%}#code{font-size:12px}main button{width:min(26vw,170px);font-size:16px}}
+@media(max-width:550px) and (max-height:745px){main button{height:44px;margin:6px 0}main{bottom:10%}footer{bottom:3%}}
+#aim{left:6%;bottom:calc(14% + 125px)}#touch #aim[aria-pressed=true]{background:#b34d22cc;border-color:var(--hot)}
+@media(max-height:475px){#touch #aim{width:46px;height:46px;bottom:calc(14% + 105px);left:calc(6% + 66px)}}
+@media(max-width:750px) and (max-height:550px){main button{width:26vw;font-size:14px;letter-spacing:1px;gap:7px}}
+body{--hot:#ff4b39}#menu{background:linear-gradient(90deg,#00060b83,transparent 65%),linear-gradient(0deg,#01050bd1,transparent 22%),url(cover.webp) 59% center/cover}
+#menu:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 45%,#fa15181a,transparent 35%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:0}50%{opacity:1}}
+.eyebrow{font-size:16px;letter-spacing:.49em;color:#ff594a}
+h1{background:linear-gradient(174deg,#f7f9fa 30%,#819aa9);color:transparent;background-clip:text;text-shadow:0 0 48px #7499bb10}
+#menu p{color:#cedae1}#menu button.primary{color:#fff}#menu button.primary:hover{background:#d6342a}
+#bench nav{display:grid;grid-template-columns:repeat(6,auto)}
+#info{max-width:90%;pointer-events:none;text-shadow:0 2px 8px black}#trait{color:#e4edf5;font:16px/1.4 Arial;display:block;max-width:265px}
+#model{margin-bottom:8px}
+@media(max-aspect-ratio:1/1){#menu{background:linear-gradient(0deg,#020915 5%,#03101eee 36%,transparent 72%),url(cover.webp) 74% top/auto 75% no-repeat}#menu p{margin-bottom:15px;font-size:16px}#menu main{bottom:11%}#menu h1{font-size:19vw}#menu .eyebrow{font-size:13px}#menu header{top:3%}}
+@media(max-width:980px){#bench nav{left:4%;right:4%;gap:5px;grid-template-columns:repeat(6,1fr)}#bench nav button{padding:0 5px;font-size:15px}}
+@media(max-width:570px){#bench nav{grid-template-columns:repeat(3,1fr);top:3%}#info{top:22%}#trait{font-size:15px}#bench nav button{height:38px}}
+@media(max-height:550px){#menu p{max-width:49vw;font:14px/1.25 Arial}#menu .eyebrow{font-size:12px}#menu header{top:1.8%}#menu header button{height:37px;min-width:37px}#menu main{top:58%}#menu h1{font-size:min(18vh,11vw)}#info{top:18%}#trait{font-size:14px;max-width:220px}#bench nav{top:3%}}
+@media(prefers-reduced-motion:reduce){#menu:before{animation:none}}
+#hud #fire{background:#981c214f;border-color:#ff7e71}
+#menu header{top:max(env(safe-area-inset-top),3%)}#menu footer{bottom:max(env(safe-area-inset-bottom),4%)}
+#actions{bottom:max(env(safe-area-inset-bottom),4%)}#pause{top:max(env(safe-area-inset-top),3%)}
+@media(max-aspect-ratio:1/1){#bench nav{top:max(3%,env(safe-area-inset-top))}#info{top:max(19%,calc(92px + env(safe-area-inset-top)))}}
+@media(max-height:570px) and (orientation:landscape){#menu header,#bench nav,#actions{left:max(5%,env(safe-area-inset-left));right:max(5%,env(safe-area-inset-right))}#bench #info{top:19%}#menu main{left:max(7%,env(safe-area-inset-left))}#bench #trait{max-width:27vw;font-size:13px}#bench #code{letter-spacing:.5px}#touch #stick{left:max(5%,env(safe-area-inset-left))}}
+#hud #pause{min-width:39px;height:39px;background:transparent;border:1px solid #dee4ee42;border-radius:5px}#hud #pause svg{width:16px;height:16px}#hud #touch button{background:#0a101637;color:#f2f5faac;border:1px solid #dee4ee52}#hud #fire{background:#e3f1fe18;border:2px solid #fff7}#hud #stick{border-color:#e7f5ff4a;background:#0709103d}#hud #aim[aria-pressed=true]{background:#ec61215a}#hud #nub{background:#eff6fc42}footer a{color:inherit;display:inline-flex;gap:10px;align-items:center;text-decoration:none;min-height:36px}
+footer a:hover,footer a:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}
+footer a svg{width:18px;height:18px}
+@media(max-width:550px) and (max-height:745px){#menu footer{bottom:1.8%}}
+#bench #testfire{color:var(--tone);border-color:var(--tone);background:#071420c9;white-space:nowrap}
+#bench[data-test=true] #model{font-size:min(9vw,6.2vh);margin-top:.12em}
+#bench[data-test=true] #info{text-shadow:0 1px 9px #000}
+#bench[data-test=true] #trait{font-size:15px;max-width:28vw;display:block}
+@media(max-aspect-ratio:1/1){#bench[data-test=true] #trait{max-width:83vw}#bench #actions{gap:5px;right:4%;left:4%}}
+@media(max-height:550px){#bench[data-test=true] #trait{display:none}}
+@media(max-width:570px){#menu footer{font-size:11px;letter-spacing:.6px;gap:3px}#menu footer a{gap:5px}#menu footer aside{gap:3px}}
+@media(max-width:375px){#bench #actions button{font-size:14px;letter-spacing:0;padding:0 2px}}
+@media(max-height:550px) and (orientation:landscape){#bench #actions{right:auto}#bench #actions button{font-size:14px;padding:0 12px}}
+dialog.perks{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;background:transparent;border:0;overflow:hidden}
+dialog.perks::backdrop{background:#01061182;backdrop-filter:blur(4px)}
+dialog.perks canvas{position:absolute;inset:0;pointer-events:none}
+dialog.perks button{position:absolute;border:none;background:none;color:transparent;z-index:1;margin:0;padding:0;font-size:0}
+dialog.perks button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+dialog.perks span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-height:550px) and (orientation:landscape){#menu footer{display:flex;bottom:auto;top:max(3%,env(safe-area-inset-top));right:max(calc(5% + 120px),calc(env(safe-area-inset-right) + 120px));left:auto}#menu footer aside{display:none}#menu footer a{font-size:11px;min-height:37px;letter-spacing:.4px}}
+@media(max-width:500px) and (max-height:550px){#menu footer{display:none}}
+
+#menu .follow{border-left:1px solid #aac8df52;padding-left:22px;margin-left:9px;font:13px mono,monospace;letter-spacing:.2px;gap:7px;color:#e0eaf1}
+#menu .follow svg{width:16px;height:16px}
+#menu .follow:hover,#menu .follow:focus-visible{color:white}
+#menu footer a:focus-visible{outline:2px solid #fe796c;outline-offset:3px}
+@media(max-width:850px),(max-height:550px){
+ #menu .follow span,#menu footer:before{display:none}
+ #menu .follow{margin-left:auto;padding-left:12px;font-size:12px}
+ #menu footer aside{display:none}
+ #menu footer{gap:8px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #menu .follow{padding-left:10px;font-size:11px}
+ #menu footer{gap:10px}
+}
+@media(max-height:550px) and (max-width:665px) and (orientation:landscape){
+ #menu header strong{display:none}
+}
+@media(max-width:372px){#menu .follow{padding-left:6px;border:0;font-size:11px}#menu footer a{letter-spacing:0;font-size:10px}}
+</style>
+<canvas id=surface></canvas><canvas id=overlay></canvas><section id=menu><header><svg viewBox="0 0 50 40"><path d="M0 37 22 2h9L9 37zm14 0L33 7l5 8-14 22zm15 0 11-18 10 18z"/></svg><strong>POLAR DIVISION</strong><aside><button id=sound aria-label="Toggle sound"></button><button id=settings aria-label=Settings><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button></aside></header>
+<main><div class=eyebrow>THE SIGNAL</div><h1>FROSTLINE</h1><p>The crew has been dead for six days. Their suits are still moving. Recover three cores and get off Europa.</p>
+<button id=start class=primary disabled><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3l14 9-14 9z"/></svg><span id=ready>Loading</span></button>
+<button id=armory disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg>Armory</button>
+<button id=guide><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v15h-7l-2 1-2-1H3zm9 2v14"/></svg>Field manual</button></main>
+<footer><a href="./trailer.html"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>TRAILER &nbsp; / &nbsp; 00:36</a><a class="follow" href="https://x.com/that1aiguy" target="_blank" rel="noopener noreferrer" aria-label="Follow @that1aiguy on X"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M18.2 2h3.3l-7.2 8.2L22.7 22h-6.6l-5.2-7.2L4.6 22H1.3l8.1-9.3L1.4 2h6.8l4.7 6.5zM17 20h2L7.3 3.9H5.2z"/></svg><span>Follow </span>@that1aiguy</a><aside>BEST RUN &nbsp; <b id=best>—</b></aside></footer></section>
+<section id=bench hidden>
+<nav aria-label="Select a model"><button id=pick0>Ion Stream</button><button id=pick1>Shatter</button><button id=pick2>Phase Bolt</button><button id=pick3>Helix</button><button id=pick4>Sunder</button><button id=pick5>Requiem</button></nav>
+<div id=info><div class=eyebrow id=code></div><h2 id=model></h2><span id=trait></span></div>
+<div id=actions><button id=back>Back</button><button id=replay>Inspect</button><button id=testfire>Test Fire</button><button id=take class=primary>Deploy</button></div>
+</section>
+<section id=hud hidden><button id=pause aria-label=Pause><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></svg></button><div id=touch><div id=stick><div id=nub></div></div><button id=fire>FIRE</button><button id=swap>SWAP</button><button id=aim aria-label="Zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button><button id=inspect aria-label="Inspect equipment"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id=blast>WAVE</button></div></section><dialog></dialog><script src=sound.js></script><script src=creatures.js></script><script src=energy.js></script><script src=insignia.js></script><script src=perks.js></script><script src=game.js></script></html>
